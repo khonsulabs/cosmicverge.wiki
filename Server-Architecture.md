@@ -1,5 +1,3 @@
-# Server Architecture 
-
 This is an overview of the goals of the Cosmic Verge server deployment model. The architecture is designed for a single PostgreSQL database cluster to handle reliable, ACID-compliant transactional storage for certain types of data that is deemed mission-critical. The design of the architecture is aimed around taking advantage of PostgreSQL for what it excels at and using alternative mechanisms for synchronizing data that changes very frequently -- namely the navigational information for pilots in space.
 
 ## Container Roles
