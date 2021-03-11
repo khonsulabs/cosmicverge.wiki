@@ -12,8 +12,8 @@ For reference, the protocol used for basws: [basws-shared/src/protocol.rs](https
 * Upon the user clicking a Log In button, the client sends a `cosmicverge_shared::Request::AuthenticationUrl(OAuthProvider)` request
 * The server responds with `cosmicverge_shared::Response::AuthenticateAtUrl { url }`. When constructing the callback URL, the `state` parameter constains the client's `InstallationConfig.id`.
 * The client launches the URL in the browser.
-* The user completes logging in on the OAuth provider's website, which then redirects the browser to the server at the callback path for the provider. For example, Twitch's callback is /v1/auth/callback/twitch. The OAuth server sends a `code` parameter as well as a state parameter with our original value that we speficied.
-* "Random Webserver" (Rando) calls the OAuth provider's "token" endpoint to exchange the `code` parameter for an access token.
+* The user completes logging in on the OAuth provider's website, which then redirects the browser to a "random webserver" (Rando) at the callback path for the provider. For example, Twitch's callback is /v1/auth/callback/twitch. The OAuth server sends a `code` parameter as well as a state parameter with our original value that we speficied.
+* Rando calls the OAuth provider's "token" endpoint to exchange the `code` parameter for an access token.
 * Rando then will call the OAuth provider's user info API to get the user's unique ID and other information we might need from that service.
 * Rando then sends a pubsub message notifying all the servers that the installation_id identified by the `state` parameter has logged in.
 * The original server (the server) receives the notification that an installation_id has connected. It looks up to see if the installation_id that logged in is connected, and finds that it is. 
